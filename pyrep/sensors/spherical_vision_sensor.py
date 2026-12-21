@@ -202,6 +202,8 @@ class SphericalVisionSensor(Object):
             sensor.set_resolution(box_sensor_resolution)
         self._sensor_depth.set_resolution(resolution)
         self._sensor_rgb.set_resolution(resolution)
+        self._omni_resolution = self._sensor_rgb.get_resolution()
+        self._planar_to_radial_depth_scalars = self._get_planar_to_radial_depth_scalars()
 
     def get_render_mode(self) -> RenderMode:
         """ Retrieves the spherical vision sensor's rendering mode

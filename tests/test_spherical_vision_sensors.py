@@ -33,6 +33,7 @@ class TestSphericalVisionSensors(TestCore):
         self.spherical_vision_sensor.set_resolution([480, 240])
         self.assertEqual(self.spherical_vision_sensor.get_resolution(), [480, 240])
         self.assertEqual(self.spherical_vision_sensor.capture_rgb().shape, (240, 480, 3))
+        self.assertEqual(self.spherical_vision_sensor.capture_depth().shape, (240, 480))
 
     def test_get_set_render_mode(self):
         for render_mode in [RenderMode.OPENGL, RenderMode.OPENGL3]:
